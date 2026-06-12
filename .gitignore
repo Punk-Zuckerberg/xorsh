@@ -1,0 +1,7 @@
+# binary
+xorsh
+
+# macOS debug files
+*.dSYM
+
+# user notes
