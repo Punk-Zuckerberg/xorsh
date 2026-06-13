@@ -5,7 +5,7 @@
 #include <string.h>
 #include <stdlib.h>
 
-#define VERSION "xorsh version 0.01"
+#define VERSION "xorsh version 0.02"
 
 char command[50];
 
@@ -17,7 +17,7 @@ void version(){
 
 void help(){
     if (strcmp(command, "--help") == 0 || strcmp(command, "-h") == 0) {
-        fputs("usage: xorsh    [-h | --help] [--exit] [-v | --version] [clear] \n",stdout);
+        fputs("usage: xorsh    [-h | --help] [--exit] [-v | --version] [clear] [run ls] \n",stdout);
     }
 }
 
@@ -31,7 +31,26 @@ void quit(){
 void clear(){
     if (strcmp(command, "clear") == 0) {
         printf("\033[H\033[J");
+    }
 }
+
+void xls(){
+    if (strcmp(command, "run ls") == 0) {
+            pid_t pid = fork();
+
+        if (pid == -1) {
+        execl("/bin/ls", "ls", NULL);
+
+        printf("exec failed\n");
+            exit(1);
+        }
+        else if (pid == 0){
+            execl("/bin/ls", "ls", NULL);
+        }
+        else{
+            wait(NULL);
+        }
+    }
 }
 
 void shell(){
@@ -44,6 +63,7 @@ void shell(){
         help();
         version();
         clear();
+        xls();
     }
 }
 
